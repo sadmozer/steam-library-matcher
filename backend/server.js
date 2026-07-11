@@ -13,6 +13,17 @@ import axios from "axios";
 
 dotenv.config();
 
+console.log("DATABASE_URL:", !!process.env.DATABASE_URL);
+console.log("POSTGRES_URL:", !!process.env.POSTGRES_URL);
+console.log("REDIS_URL:", !!process.env.REDIS_URL);
+console.log(
+  Object.keys(process.env)
+    .filter(k =>
+      k.startsWith("POSTGRES") ||
+      k.includes("DATABASE") ||
+      k.includes("REDIS"))
+);
+
 const required = ["DATABASE_URL", "REDIS_URL", "SESSION_SECRET", "STEAM_API_KEY", "BACKEND_URL", "FRONTEND_URL"];
 for (const key of required) if (!process.env[key]) throw new Error(`Missing required environment variable: ${key}`);
 
