@@ -30,7 +30,7 @@ for (const key of required) if (!process.env[key]) throw new Error(`Missing requ
 const app = express();
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const redis = createClient({ url: process.env.REDIS_URL });
-const TTL = 60 * 60 * 24;
+const TTL = 300;
 const steamApi = axios.create({ timeout: 15_000 });
 
 await redis.connect();
